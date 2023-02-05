@@ -1,5 +1,3 @@
-# Converted content formats
-
 XNB content files contained within FEZ's `.pak` archives contain only one resource, which is read by a specific data type reader. In order to make game assets easily editable by modders after unpacking, they're converted into file formats which allow easier manipulation of data they're representing. These file formats are also used to determine what content type should be used when converting a file back into the XNB content file.
 
 Here's a list of all content formats and paired file types.
