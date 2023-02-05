@@ -2,17 +2,17 @@ XNB content files contained within FEZ's `.pak` archives contain only one resour
 
 Here's a list of all content formats and paired file types.
 
-## Texture2D type
+## Texture2D
 
 XNB files containing primary type of `Texture2D` are converted into loselessly compressed PNG image files.
 
-## AnimatedTexture type
+## AnimatedTexture
 
 XNB files containing primary type of `AnimatedTexture` are converted into an animated GIF by splicing the animation atlas texture into individual frames with alpha channel and giving each of them their defined timing. This process is then reversed when converting it back into XNB file by parsing frame timing and arranging frames into an atlas texture.
 
 Due to GIF's limitation, animated textures can have only 256 unique colors per frame and binary transparency. In the future, I'm planning to re-implement WebP support and leave GIF as a supplementary format for backwards compatibility.
 
-## ArtObject type
+## ArtObject
 
 Although currently not implmenented, XNB files containing primary type of `ArtObject` will be processed into a ZIP archive with `.fezao` extensions, which will contain three files:
 
@@ -20,43 +20,43 @@ Although currently not implmenented, XNB files containing primary type of `ArtOb
 - `model.obj` - model of the art object, saved as an OBJ file.
 - `data.json` - additional data, if contains any, stored in a JSON file.
 
-## TrileSet type
+## TrileSet
 
 A way of converting `TrileSet` type is currently not defined.
 
-## Dictionary[String,Dictionary[String,String]] type
+## Dictionary[String,Dictionary[String,String]]
 
 This type is primarily used by a language file, which defines dialogues for every language in the game. It's converted into a JSON file, with each key of dictionaries being a JSON property.
 
-## SpriteFont type
+## SpriteFont
 
 A way of converting `SpriteFont` type is currently not defined.
 
-## Level type
+## Level
 
 XNB files containing primary type of `Level` is converted into a JSON file with an altered structure. More on that can be read [here](formats/level.md)
 
-## MapTree type
+## MapTree
 
 A way of converting `MapTree` type is currently not defined.
 
-## NpcMetadata type
+## NpcMetadata
 
 A way of converting `NpcMetadata` type is currently not defined.
 
-## Sky type
+## Sky
 
 A way of converting `Sky` type is currently not defined.
 
-## TrackedSong type
+## TrackedSong
 
 A way of converting `TrackedSong` type is currently not defined.
 
-## Effect type
+## Effect
 
 XNB assets of type `Effect` are containers for compiled XNA effect files, and are saved as such (with `.xfb` extension).
 
-## SoundEffect type
+## SoundEffect
 
 XNB assets of type `SoundEffect` are PCM WAV sound files at its core, and are saved as such (with `.wav` extension), but several limitations are involved:
 
