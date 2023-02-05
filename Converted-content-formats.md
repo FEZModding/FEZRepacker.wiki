@@ -54,7 +54,7 @@ A way of converting `TrackedSong` type is currently not defined.
 
 ## Effect
 
-XNB assets of type `Effect` are containers for compiled XNA effect files, and are saved as such (with `.xfb` extension).
+XNB assets of type `Effect` are containers for binary XNA effect files, and are saved as such (with `.xfb` extension).
 
 ## SoundEffect
 
