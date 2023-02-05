@@ -90,7 +90,7 @@ Based on primary reader type of every XNB file contained within FEZ's packages, 
 |NpcMetadata|NPC behaviour information|
 |Sky|Skybox structure|
 |TrackedSong|Song information|
-|Effect|Compiled XNA effect file container|
+|Effect|Binary XNA effect file container|
 |SoundEffect|WAV sound effect container|
 
 Each primary type has its own reader, which defines how raw object data should be read. These readers can use other readers - if an object contains a property which itself has its own reader, it's stored in XNB file as a 7-bit encoded integer resembling object type, followed by an actual object data which is then read by it's own reader, similarly to how main object types are handled. Primitive types like `int`, `bool`, `float` etc. are usually stored directly with no prefix.
