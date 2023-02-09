@@ -5,11 +5,9 @@
 ## Format differences
 
 This format differs a little bit from how the level data is arranged in the game's structure in order to eliminate redundant and unnecessary data arrangement. Here's a list of all differences:
-- [Vector3](#vector3) `Position` property of a [TrileInstance](#trileinstance) has been replaced with `Offset` coordinates stored in optional [TrileInstanceSettings](#trileinstancesettings).
 - [Level](#level)'s `Triles` property is a list of [TrileInstances](#trileinstance) instead of a dictionary with [TrileEmplacement](#trileemplacement) keys, which are now stored within [TrileInstance](#trileinstance) as `Position` property.
 - `OverlappedTriles` property of [TrileInstance](#trileinstance) has been removed. All overlapped triles are stored in [Level](#level)'s `Triles` list.
-
-
+- [TrileGroup](#trilegroup) stores a list of [TrileEmplacements](#trileemplacement) instead of an exact replica of a [TrileInstance](#trileinstance) structure.
 
 ## Property definitions
 
@@ -107,7 +105,8 @@ Structure containing information about a single trile - a level tile in 3D space
 
 |Property name|Type|Description|
 |-|-|-|
-|Position|[TrileEmplacement](#trileemplacement)|Position of this trile.|
+|Emplacement|[TrileEmplacement](#trileemplacement)|Location of the trile instance in 3D grid. Used as identifier.|
+|Position|[Vector3](#vector3)|Real position of this trile instance in 3D space. Can be used to offset the block.|
 |Phi|Byte|Rotation of this trile instance. Each increment is 90 degrees counter-clockwise.|
 |Id|Integer|ID of a trile in Trile Set used by this level.|
 |Settings|[TrileInstanceSettings](#trileinstancesettings)|Additional parameters of this trile. Can be null.|
