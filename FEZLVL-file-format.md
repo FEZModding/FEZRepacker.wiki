@@ -40,6 +40,8 @@ Top-level object stored in `.fezlvl` JSON file.
 |AmbienceTracks|[AmbienceTrack](#ambiencetrack)|List of ambience tracks to play.|
 |SequenceSamplesPath|string|Behaviour currently unknown.|
 |LowPass|Boolean|If true, music is put through low pass filter.|
+|FAPFadeOutStart|int|Far Away Place fade out start. Unused.|
+|FAPFadeOutLength|int|Far Away Place fade out length. Unused.|
 |TrileSetName|String|A name of a Trile Set to use in this level.|
 |Triles|[TrileInstance](#trileinstance)[]|A list of triles in this level.|
 |Groups|[TrileGroup](#trilegroup)[]|A list of trile groups.|
