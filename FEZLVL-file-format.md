@@ -5,9 +5,10 @@
 ## Format differences
 
 This format differs a little bit from how the level data is arranged in the game's structure in order to eliminate redundant and unnecessary data arrangement. Here's a list of all differences:
-- [Level](#level)'s `Triles` property is a list of [TrileInstances](#trileinstance) instead of a dictionary with [TrileEmplacement](#trileemplacement) keys, which are now stored within [TrileInstance](#trileinstance).
-- `OverlappedTriles` property of [TrileInstance](#trileinstance) has been removed. All overlapped triles are stored in [Level](#level)'s `Triles` list.
 - [Vector3](#vector3) `Position` property of a [TrileInstance](#trileinstance) has been replaced with `Offset` coordinates stored in optional [TrileInstanceSettings](#trileinstancesettings).
+- [Level](#level)'s `Triles` property is a list of [TrileInstances](#trileinstance) instead of a dictionary with [TrileEmplacement](#trileemplacement) keys, which are now stored within [TrileInstance](#trileinstance) as `Position` property.
+- `OverlappedTriles` property of [TrileInstance](#trileinstance) has been removed. All overlapped triles are stored in [Level](#level)'s `Triles` list.
+
 
 
 ## Property definitions
