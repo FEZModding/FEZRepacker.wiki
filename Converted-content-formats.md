@@ -34,7 +34,7 @@ A way of converting `SpriteFont` type is currently not defined.
 
 ## Level
 
-XNB files containing primary type of `Level` is converted into a JSON file with an altered structure. More on that can be read [here](https://github.com/Krzyhau/FEZRepacker/wiki/%60.fezlvl%60-file-format)
+XNB files containing primary type of `Level` is converted into a JSON file with an altered structure. More on that can be read [here](https://github.com/Krzyhau/FEZRepacker/wiki/FEZLVL-file-format)
 
 ## MapTree
 
