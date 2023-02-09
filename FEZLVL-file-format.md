@@ -109,9 +109,9 @@ Structure containing information about a single trile - a level tile in 3D space
 |Position|[Vector3](#vector3)|Real position of this trile instance in 3D space. Can be used to offset the block.|
 |Phi|Byte|Rotation of this trile instance. Each increment is 90 degrees counter-clockwise.|
 |Id|Integer|ID of a trile in Trile Set used by this level.|
-|Settings|[TrileInstanceSettings](#trileinstancesettings)|Additional parameters of this trile. Can be null.|
+|Settings|[TrileInstanceActorSettings](#trileinstanceactorsettings)|Additional parameters of this trile. Can be null.|
 
-### TrileInstanceSettings
+### TrileInstanceActorSettings
 
 Structure containing additional information of a trile instance.
 
