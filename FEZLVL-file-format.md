@@ -1,14 +1,18 @@
-**THIS IS STILL SUBJECT TO CHANGE**
-
 ## Overview
 
-`.fezlvl` files contain level data stored in JSON format. This document presents a structure and purpose of each property in this file format.
+`.fezlvl` files contain level data stored in JSON format. This documentation presents a structure and purpose of each property in this file format. It is incomplete in some cases, and it might be incorrect due to lack of proper testing in the game itself, but that'll improve over time.
 
-It's incomplete in some cases, and it might be incorrect due to lack of proper testing in the game itself, but that'll improve over time.
+## Format differences
 
-Keep in mind this format differs from how the level data is arranged in the game in order to improve readability and eliminate redundant and unnecessary data arrangement.
+This format differs a little bit from how the level data is arranged in the game's structure in order to eliminate redundant and unnecessary data arrangement. Here's a list of all differences:
+- [Level](#level)'s `Triles` property is a list of [TrileInstances](#trileinstance) instead of a dictionary with [TrileEmplacement](#trileemplacement) keys, which are now stored within [TrileInstance](#trileinstance).
+- `OverlappedTriles` property of [TrileInstance](#trileinstance) has been removed. All overlapped triles are stored in [Level](#level)'s `Triles` list.
+- [Vector3](#vector3) `Position` property of a [TrileInstance](#trileinstance) has been replaced with `Offset` coordinates stored in optional [TrileInstanceSettings](#trileinstancesettings).
 
-## Level
+
+## Property definitions
+
+### Level
 
 Top-level object stored in `.fezlvl` JSON file.
 
@@ -38,7 +42,7 @@ Top-level object stored in `.fezlvl` JSON file.
 |SequenceSamplesPath|string|Behaviour currently unknown.|
 |LowPass|Boolean|If true, music is put through low pass filter.|
 |TrileSetName|String|A name of a Trile Set to use in this level.|
-|Triles|[Trile](#trile)[]|A list of triles in this level.|
+|Triles|[TrileInstance](#trileinstance)[]|A list of triles in this level.|
 |Groups|[TrileGroup](#trilegroup)[]|A list of trile groups.|
 |Volumes|[Volume](#volume)[]|A list of volumes in this level.|
 |Scripts|[Script](#script)[]|A list of scripts in this level.|
@@ -47,11 +51,11 @@ Top-level object stored in `.fezlvl` JSON file.
 |Paths|[MovementPath](#movementpath)[]|A list of paths in this level.|
 |NonPlayerCharacters|[NpcInstance](#npcinstance)[]|A list of NPCs in this level.|
 
-## Enum
+### Enum
 
 All enums are stored as PascalCamelCase string parameters.
 
-## LevelNodeType
+### LevelNodeType
 
 [Enum](#enum) specifying how level should appear in the map. It can take one of three values:
 
@@ -59,11 +63,11 @@ All enums are stored as PascalCamelCase string parameters.
 - **Hub**
 - **Lesser**
 
-## Vector3
+### Vector3
 
 Geometry structure containing X, Y and Z coordinates. It's stored as an array of three floating point numbers, simirarly to how GeoJSON does it.
 
-## TrileFace
+### TrileFace
 
 Structure identifying location and orientation of a trile face in a level.
 
@@ -72,19 +76,19 @@ Structure identifying location and orientation of a trile face in a level.
 |Id|[TrileEmplacement](#trileemplacement)|Location of the starting position.|
 |Face|[FaceOrientation](#faceorientation)|Orientation of the starting position.|
 
-## TrileEmplacement
+### TrileEmplacement
 
 Geometry structure containing X, Y, and Z coordinates of a trile in the map. It's stored as an array of three integer numbers.
 
-## FaceOrientation
+### FaceOrientation
 
 [Enum](#enum) specifying one of six possible trile face orientations - **Left**, **Down**, **Back**, **Right**, **Top** or **Front**.
 
-## LiquidType
+### LiquidType
 
 [Enum](#enum) specifying one possible water types used in levels - **None**, **Water**, **Blood**, **Lava**, **Sewer**, **Purple** or **Green**.
 
-## AmbienceTrack
+### AmbienceTrack
 
 Structure specifying the name of ambience track to play and when it's played.
 
@@ -96,20 +100,20 @@ Structure specifying the name of ambience track to play and when it's played.
 |Night|Boolean|If true, ambience track will play during the nigty.|
 |Dawn|Boolean|If true, ambience track will play during the dawn.|
 
-## Trile
+### TrileInstance
 
 Structure containing information about a single trile - a level tile in 3D space. Multiple triles may be present in the same position.
 
 |Property name|Type|Description|
 |-|-|-|
 |Position|[TrileEmplacement](#trileemplacement)|Position of this trile.|
-|Orientation|[FaceOrientation](#faceorientation)|Orientation of this trile. Can only face horizontal directions (**Top** and **Down** won't work).|
+|Phi|Byte|Rotation of this trile instance. Each increment is 90 degrees counter-clockwise.|
 |Id|Integer|ID of a trile in Trile Set used by this level.|
-|Settings|[TrileSettings](#trilesettings)|Additional parameters of this trile. Can be null.|
+|Settings|[TrileInstanceSettings](#trileinstancesettings)|Additional parameters of this trile. Can be null.|
 
-## TrileSettings
+### TrileInstanceSettings
 
-Structure containing additional information of a trile.
+Structure containing additional information of a trile instance.
 
 |Property name|Type|Description|
 |-|-|-|
@@ -120,13 +124,13 @@ Structure containing additional information of a trile.
 |SequenceAlternateSampleName|String|Behaviour currently unknown. Same as above.|
 |HostVolume|Integer|ID of host [Volume](#volume). Purpose unknown.|
 
-## TrileGroup
+### TrileGroup
 
-Structure containing a list of triles grouped together and parameters of this group.
+Structure containing a list of trile instances grouped together and parameters of this group.
 
 |Property name|Type|Description|
 |-|-|-|
-|Triles|[TrileEmplacement](#trileemplacement)[]|List of trile coordinates used to determine which triles belong to this group.|
+|Triles|[TrileEmplacement](#trileemplacement)[]|List of coordinates used to determine which trile instances belong to this group.|
 |Path|[MovementPath](#movementpath)|Path this group moves along|
 |Heavy|Boolean|Behaviour currently unknown.|
 |ActorType|[ActorType](#actortype)|Type of actor this group should be treated as.|
@@ -143,7 +147,7 @@ Structure containing a list of triles grouped together and parameters of this gr
 |SpinOffset|Float|Behaviour currently unknown.|
 |AssociatedSound|String|Behaviour currently unknown.|
 
-## MovementPath
+### MovementPath
 
 Structure defining the path of movement and its properties. It's used by [Trile groups](#trilegroup) and occasionally by functions available through [Scripts](#script).
 
@@ -157,7 +161,7 @@ Structure defining the path of movement and its properties. It's used by [Trile 
 |OffsetSeconds|Float|Determines how long to wait until movement starts.|
 |SaveTrigger|Boolean|Behaviour currently unknown.|
 
-## PathSegment
+### PathSegment
 
 Structure defining properties of a path segment.
 
@@ -173,11 +177,11 @@ Structure defining properties of a path segment.
 |Orientation|[Quaternion](#quaternion)|Behaviour currently unknown.|
 |CustomData|[CameraNodeData](#cameranodedata)|Contains additional camera data. Can be null.|
 
-## Quaternion
+### Quaternion
 
 Geometry structure containing X, Y, Z and W coordinates. It's stored as an array of four floating point numbers, simirarly to how GeoJSON does it.
 
-## CameraNodeData
+### CameraNodeData
 
 Structure containing custom information about camera movement along path.
 
@@ -187,15 +191,15 @@ Structure containing custom information about camera movement along path.
 |PixelsPerTrixel|Integer|Behaviour currently unknown.|
 |SoundName|String|Behaviour currently unknown.|
 
-## PathEndBehaviour
+### PathEndBehaviour
 
 [Enum](#enum) specifying how path segment should end - **Bounce**, **Loop** or **Stop**.
 
-## ActorType
+### ActorType
 
 [Enum](#enum) specifying a type of actor used by TrileGroup, Art Object or Background Plane. Depending on a type of actor, specified object can be treated differently. A list of all actor types along with their behaviours will be provided in the future.
 
-## Volume
+### Volume
 
 Structure defining a cuboid zone with custom properties. These zones can also be used by [Scripts](#script) for custom conditions or triggers.
 
@@ -204,6 +208,14 @@ Structure defining a cuboid zone with custom properties. These zones can also be
 |Orientations|[FaceOrientation](#faceorientation)|Orientations towards which perspective can be shifted for this Volume to work.|
 |From|[Vector3](#vector3)|Coordinates of one of the corners of this volume zone.|
 |To|[Vector3](#vector3)|Coordinates of another of the corners of this volume zone.|
+|ActorSettings|[VolumeActorSettings](#volumeactorsettings)|Settings of this volume instance.|
+
+### VolumeActorSettings
+
+Structure defining settings for a volume instance.
+
+|Property name|Type|Description|
+|-|-|-|
 |DotDialogue|[DotDialogueLine](#dotdialogueline)[]|List of Dot dialogues used by this volume.|
 |CodePattern|[CodeInput](#codeinput)[]|Input combo used by this volume.|
 |IsBlackHole|Boolean|Exact behaviour currently unknown.|
@@ -213,7 +225,7 @@ Structure defining a cuboid zone with custom properties. These zones can also be
 |IsPointOfInterest|Boolean|Behaviour currently unknown.|
 |FarawayPlaneOffset|[Vector2](#vector2)|Behaviour currently unknown.|
 
-## DotDialogueLine
+### DotDialogueLine
 
 Structure defining Dot dialogue.
 
@@ -222,15 +234,15 @@ Structure defining Dot dialogue.
 |ResourceText|String|Behaviour currently unknown.|
 |Grouped|Boolean|Behaviour currently unknown.|
 
-## CodeInput
+### CodeInput
 
 [Enum](#enum) specifying in-game input - **None**, **Up**, **Down**, **Left**, **Right**, **SpinLeft**, **SpinRight** or **Jump**.
 
-## Vector2
+### Vector2
 
 Geometry structure containing X and Y coordinates. It's stored as an array of two floating point numbers, simirarly to how GeoJSON does it.
 
-## Script
+### Script
 
 Structure defining custom behaviour which can await certain triggers, react to specified conditions and execute defined actions with given parameters.
 
@@ -248,13 +260,13 @@ Structure defining custom behaviour which can await certain triggers, react to s
 |Disabled|Boolean|If set, this script will be disabled until enabled by another script.|
 |IsWinCondition|Boolean|Behaviour currently unknown.|
 
-## Script Operation
+### Script Operation
 
 [ScriptTrigger](#scripttrigger), [ScriptCondition](#scriptcondition) and [ScriptAction](#scriptaction) are using string-encoded operations. Their syntax may vary, but they will always start with entity identifier followed by a dot. Entity identifier is simply it's class name. If an entity is not static (like Level or Camera), it's followed by a square brackets [] operator containing an ID of an object (like Volume or ArtObject).
 
 A full list of entities and their exposed triggers, properties and actions will be provided in the future.
 
-## ScriptTrigger
+### ScriptTrigger
 
 [String-encoded operation](#script-operation) starting with entity identifier, followed by the name of the trigger, like so:
 
@@ -268,7 +280,7 @@ As an example:
 Level.Start
 ```
 
-## ScriptCondition
+### ScriptCondition
 
 [String-encoded operation](#script-operation) starting with entity identifier, followed by the name of the property, one of the valid comparison operator (`==`, `>=`, `<=`, `>`, `<` or `!=`) and value literal, like so:
 
@@ -286,7 +298,7 @@ Gomez.CollectedCubes >= 1
 Game.GetLevelState == INTRO_COMPLETE
 ```
 
-## ScriptAction
+### ScriptAction
 
 [String-encoded operation](#script-operation) starting with entity identifier, followed by the name of the action and a list of parameters enclosed by parentheses and separated by commas. Additionally, operation string can be preceded by two control characters:
 
@@ -309,9 +321,9 @@ Game.Wait(1)
 #Dot.Say(DOT_CUBES_GET_A, False, False)
 ```
 
-## ArtObjectInstance
+### ArtObjectInstance
 
-Structure defining art object instance, its location and properties.
+Structure defining art object instance, its location and settings.
 
 |Property name|Type|Description|
 |-|-|-|
@@ -319,6 +331,15 @@ Structure defining art object instance, its location and properties.
 |Position|Vector3|Position of this instance.|
 |Rotation|Quaternion|Rotation of this instance.|
 |Scale|Vector3|Scale of this instance.|
+|Scale|Vector3|Scale of this instance.|
+|ActorSettings|[ArtObjectActorSettings](#artobjectactorsettings)|Settings of this art object instance.|
+
+### ArtObjectActorSettings
+
+Structure defining settings for art object instance.
+
+|Property name|Type|Description|
+|-|-|-|
 |Inactive|Boolean|If set, this Art Object will be inactive by default.|
 |AttachedGroup|Integer|Identifier of a [Trile Group](#trilegroup) this art object belongs to. Can be null.|
 |RotationCenter|Vector3|Rotation center of this art object.|
@@ -336,15 +357,15 @@ Structure defining art object instance, its location and properties.
 |TimeswitchWindBackSpeed|Float|Behaviour currently unknown.|
 |ContainedTrile|[ActorType](#actortype)|Behaviour currently unknown.|
 
-## VibrationMotor
+### VibrationMotor
 
 [Enum](#enum) specifying controller vibration - **None**, **LeftLow** or **RightHigh**.
 
-## Viewpoint
+### Viewpoint
 
 [Enum](#enum) specifying viewport - **None**, **Front**, **Right**, **Back**, **Left**, **Up**, **Down** or **Perspective**.
 
-## BackgroundPlane
+### BackgroundPlane
 
 Structure defining background plane, its location and properties.
 
@@ -376,11 +397,11 @@ Structure defining background plane, its location and properties.
 |AttachedPlane|Integer|Behaviour currently unknown. Can be null.|
 |ParallaxFactor|Float|Behaviour currently unknown.|
 
-## Color
+### Color
 
 Structure containing information about R, G, B and A components of the color. It's stored as a HTML color code (`#rrggbbaa`) in a string.
 
-## NpcInstance
+### NpcInstance
 
 Structure defining an instance of a non-playable character in the level.
 
@@ -397,7 +418,7 @@ Structure defining an instance of a non-playable character in the level.
 |Speech|[SpeechLine](#speechline)[]|Behaviour currently unknown.|
 |Actions|[NpcAction Dictionary](#npcaction-dictionary)|Behaviour currently unknown.|
 
-## SpeechLine
+### SpeechLine
 
 Structure defining a speech line and its additional attributes.
 
@@ -406,17 +427,17 @@ Structure defining a speech line and its additional attributes.
 |Text|String|Language identifier of a text which is used.|
 |OverrideContent|[NpcActionContent](#npcactioncontent)|Behaviour currently unknown.|
 
-## NpcActionContent
+### NpcActionContent
 
 |Property name|Type|Description|
 |-|-|-|
 |AnimationName|String|Behaviour currently unknown.|
 |SoundName|String|Behaviour currently unknown.|
 
-## NpcAction Dictionary
+### NpcAction Dictionary
 
 A dictionary of [NpcActionContents](#npcactioncontent) assigned to specific [NpcAction](#npcaction) as a key.
 
-## NpcAction
+### NpcAction
 
 [Enum](#enum) specifying NPC's action - **None**, **Idle**, **Idle2**, **Idle3**, **Walk**, **Turn**, **Talk**, **Burrow**, **Hide**, **ComeOut**, **TakeOff**, **Fly** or **Land**.
