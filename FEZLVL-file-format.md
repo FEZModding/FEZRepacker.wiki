@@ -117,7 +117,7 @@ Structure containing additional information of a trile instance.
 
 |Property name|Type|Description|
 |-|-|-|
-|Offset|[Vector3](#vector3)|Position offset of this trile.|
+|ContainedTrile|int|Behaviour currently unknown. Can be null.|
 |SignText|String|Language identifier of a text which appears when interacting with this trile.|
 |Sequence|String|Behaviour currently unknown. Presumably related to blinking blocks.|
 |SequenceSampleName|String|Behaviour currently unknown. Same as above.|
