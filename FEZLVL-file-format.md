@@ -1,6 +1,6 @@
 ## Overview
 
-`.fezlvl` files contain level data stored in JSON format. This documentation presents a structure and purpose of each property in this file format. It is incomplete in some cases, and it might be incorrect due to lack of proper testing in the game itself, but that'll improve over time.
+`.fezlvl` files contain level data stored in JSON format. This documentation presents a structure and purpose of each property in this file format. Descriptions are incomplete in some cases, and they might be incorrect due to lack of proper testing in the game itself, but that'll improve over time.
 
 ## Format differences
 
