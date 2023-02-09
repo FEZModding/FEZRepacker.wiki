@@ -8,6 +8,7 @@ This format differs a little bit from how the level data is arranged in the game
 - [Level](#level)'s `Triles` property is a list of [TrileInstances](#trileinstance) instead of a dictionary with [TrileEmplacement](#trileemplacement) keys, which are now stored within [TrileInstance](#trileinstance) as `Position` property.
 - `OverlappedTriles` property of [TrileInstance](#trileinstance) has been removed. All overlapped triles are stored in [Level](#level)'s `Triles` list.
 - [TrileGroup](#trilegroup) stores a list of [TrileEmplacements](#trileemplacement) instead of an exact replica of a [TrileInstance](#trileinstance) structure.
+- [Scripts](#scripts) have been completely changed to be stored in a more efficient syntax.
 
 ## Property definitions
 
