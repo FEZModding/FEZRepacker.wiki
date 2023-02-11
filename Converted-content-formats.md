@@ -1,62 +1,69 @@
 XNB content files contained within FEZ's `.pak` archives contain only one resource, which is read by a specific data type reader. In order to make game assets easily editable by modders after unpacking, they're converted into file formats which allow easier manipulation of data they're representing. These file formats are also used to determine what content type should be used when converting a file back into the XNB content file.
 
+## File bundle
+
+Some assets are exported to/from multiple files. Files creating a single asset are called a file bundle. Each file in a bundle is has a following naming scheme: `[path].[bundle_extension].[file_extension]`. For instance, [ArtObject](#artobject) has a bundle extension `.fezao` and exports three file types: OBJ, PNG and JSON. Art object with a name `bellao` will be saved into three files named `bellao.fezao.obj`, `bellao.fezao.png` and `bellao.fezao.json`.
+
+## File formats
 Here's a list of all content formats and paired file types.
 
-## Texture2D
+### Texture2D
 
-XNB files containing primary type of `Texture2D` are converted into loselessly compressed PNG image files.
+XNB assets containing primary type of `Texture2D` are converted into loselessly compressed PNG image files.
 
-## AnimatedTexture
+### AnimatedTexture
 
-XNB files containing primary type of `AnimatedTexture` are converted into an animated GIF by splicing the animation atlas texture into individual frames with alpha channel and giving each of them their defined timing. This process is then reversed when converting it back into XNB file by parsing frame timing and arranging frames into an atlas texture.
+XNB assets containing primary type of `AnimatedTexture` are converted into an animated GIF by splicing the animation atlas texture into individual frames with alpha channel and giving each of them their defined timing. This process is then reversed when converting it back into XNB file by parsing frame timing and arranging frames into an atlas texture.
 
 Due to GIF's limitation, animated textures can have only 256 unique colors per frame and binary transparency. In the future, I'm planning to re-implement WebP support and leave GIF as a supplementary format for backwards compatibility.
 
-## ArtObject
+### ArtObject
 
-Although currently not implmenented, XNB files containing primary type of `ArtObject` will be processed into a ZIP archive with `.fezao` extensions, which will contain three files:
+XNB assets containing primary type of `ArtObject` are converted into file bundle with `.fezao` bundle extension. The bundle contains three file types:
 
-- `texture.png` - texture of the art object, saved similarly as `Texture2D` type.
-- `model.obj` - model of the art object, saved as an OBJ file.
-- `data.json` - additional data, if contains any, stored in a JSON file.
+- `.obj` - Wavefront OBJ file containing geometry of the art object.
+- `.png` - PNG image containing cubemap of the art object.
+- `.json` - additional data of the art object stored in a JSON file.
 
-## TrileSet
+More information about how each of these files are processed can be found in [this wiki page](https://github.com/Krzyhau/FEZRepacker/wiki/FEZAO-file-format)
+
+### TrileSet
 
 A way of converting `TrileSet` type is currently not defined.
 
-## Dictionary[String,Dictionary[String,String]]
+### Dictionary[String,Dictionary[String,String]]
 
 This type is primarily used by a language file, which defines dialogues for every language in the game. It's converted into a JSON file, with each key of dictionaries being a JSON property.
 
-## SpriteFont
+### SpriteFont
 
 A way of converting `SpriteFont` type is currently not defined.
 
-## Level
+### Level
 
-XNB files containing primary type of `Level` is converted into a JSON file with an altered structure. More on that can be read [here](https://github.com/Krzyhau/FEZRepacker/wiki/FEZLVL-file-format)
+XNB assets containing primary type of `Level` is converted into a JSON file with an altered structure. More on that can be read in [this wiki page](https://github.com/Krzyhau/FEZRepacker/wiki/FEZLVL-file-format).
 
-## MapTree
+### MapTree
 
 A way of converting `MapTree` type is currently not defined.
 
-## NpcMetadata
+### NpcMetadata
 
 A way of converting `NpcMetadata` type is currently not defined.
 
-## Sky
+### Sky
 
 A way of converting `Sky` type is currently not defined.
 
-## TrackedSong
+### TrackedSong
 
 A way of converting `TrackedSong` type is currently not defined.
 
-## Effect
+### Effect
 
 XNB assets of type `Effect` are containers for binary XNA effect files, and are saved as such (with `.xfb` extension).
 
-## SoundEffect
+### SoundEffect
 
 XNB assets of type `SoundEffect` are PCM WAV sound files at its core, and are saved as such (with `.wav` extension), but several limitations are involved:
 
