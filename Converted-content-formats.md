@@ -41,19 +41,19 @@ A way of converting `SpriteFont` type is currently not defined.
 
 ### Level
 
-XNB asset containing primary type of `Level` store all necessary level data and is converted into a JSON file with slightly altered structure. More on that can be read in [this wiki page](https://github.com/Krzyhau/FEZRepacker/wiki/FEZLVL-file-format).
+XNB asset containing primary type of `Level` store all necessary level data and is converted into a JSON file with `.fezlvl` extension. The structure is slightly altered compared to how it's stored in the game. More on that can be read in [this wiki page](https://github.com/Krzyhau/FEZRepacker/wiki/FEZLVL-file-format).
 
 ### MapTree
 
-XNB asset containing primary type of `MapTree` is converted into a JSON file with slightly altered structure. More on that can be read in [this wiki page](https://github.com/Krzyhau/FEZRepacker/wiki/FEZMAP-file-format).
+XNB asset containing primary type of `MapTree` stores tree of level nodes seen in the map menu, and is converted into a JSON file with `.fezmap` extension. The structure is slightly altered compared to how it's stored in the game. More on that can be read in [this wiki page](https://github.com/Krzyhau/FEZRepacker/wiki/FEZMAP-file-format).
 
 ### NpcMetadata
 
-A way of converting `NpcMetadata` type is currently not defined.
+XNB asset containing primary type of `NpcMetadata` stores NPC metadata, and is converted into a JSON file with `.feznpc` extension. More on that can be read in [this wiki page](https://github.com/Krzyhau/FEZRepacker/wiki/FEZNPC-file-format).
 
 ### Sky
 
-A way of converting `Sky` type is currently not defined.
+XNB asset containing primary type of `Sky` stores NPC metadata, and is converted into a JSON file with `.fezsky` extension. More on that can be read in [this wiki page](https://github.com/Krzyhau/FEZRepacker/wiki/FEZSKY-file-format).
 
 ### TrackedSong
 
