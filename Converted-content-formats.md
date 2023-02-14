@@ -9,17 +9,17 @@ Here's a list of all content formats and paired file types.
 
 ### Texture2D
 
-XNB assets containing primary type of `Texture2D` are converted into loselessly compressed PNG image files.
+XNB asset containing primary type of `Texture2D` stores a 2D texture and is converted into loselessly compressed PNG image file.
 
 ### AnimatedTexture
 
-XNB assets containing primary type of `AnimatedTexture` are converted into an animated GIF by splicing the animation atlas texture into individual frames with alpha channel and giving each of them their defined timing. This process is then reversed when converting it back into XNB file by parsing frame timing and arranging frames into an atlas texture.
+XNB asset containing primary type of `AnimatedTexture` stores an animated texture used mostly by player and NPC sprites. It is converted into an animated GIF by splicing the animation atlas texture into individual frames with alpha channel and giving each of them their defined timing. This process is then reversed when converting it back into XNB file by parsing frame timing and arranging frames into an atlas texture.
 
 Due to GIF's limitation, animated textures can have only 256 unique colors per frame and binary transparency. In the future, I'm planning to re-implement WebP support and leave GIF as a supplementary format for backwards compatibility.
 
 ### ArtObject
 
-XNB assets containing primary type of `ArtObject` are converted into file bundle with `.fezao` bundle extension. The bundle contains three file types:
+XNB asset containing primary type of `ArtObject` stores data about in-game models and is converted into file bundle with `.fezao` bundle extension. The bundle contains three file types:
 
 - `.obj` - Wavefront OBJ file containing geometry of the art object.
 - `.png` - PNG image containing cubemap of the art object.
@@ -41,11 +41,11 @@ A way of converting `SpriteFont` type is currently not defined.
 
 ### Level
 
-XNB assets containing primary type of `Level` is converted into a JSON file with an altered structure. More on that can be read in [this wiki page](https://github.com/Krzyhau/FEZRepacker/wiki/FEZLVL-file-format).
+XNB asset containing primary type of `Level` store all necessary level data and is converted into a JSON file with slightly altered structure. More on that can be read in [this wiki page](https://github.com/Krzyhau/FEZRepacker/wiki/FEZLVL-file-format).
 
 ### MapTree
 
-A way of converting `MapTree` type is currently not defined.
+XNB asset containing primary type of `MapTree` is converted into a JSON file with slightly altered structure. More on that can be read in [this wiki page](https://github.com/Krzyhau/FEZRepacker/wiki/FEZMAP-file-format).
 
 ### NpcMetadata
 
