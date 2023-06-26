@@ -33,7 +33,9 @@ OBJ file should be a valid Wavefront OBJ model. Because of how the game stores m
 - Multiple objects in the file are not supported - converter will only save the first one in the file and ignore the rest.
 - All other properties (groups, materials, line segments etc.) are ignored.
 
-PNG file is an Art Object's cubemap with emission mask encoded into an alpha channel, so don't worry if textures seem to look blank, as most of textures are not emissive. Just disable alpha channel in your image editor/3D modelling software to see the color data. The cubemap is made of six images with equal size arranged horizontally, each representing a different side of a cubemap in a following order: front, right, back, left, top and bottom. The game uses vertex normal vector to determine which side of a cubemap to use, and then projects vertex position onto the corresponding wall of an art object's bounding box (which is determined by `Size` property in JSON file) to calculate texture coordinates.
+PNG file is an Art Object's cubemap with emission mask encoded into an alpha channel, so don't worry if textures seem to look blank, as most of textures are not emissive. Just disable alpha channel in your image editor/3D modelling software to see the color data. In 0.4 and newer, emission will be saved in a separate grayscale PNG texture with .apng extension.
+
+The cubemap is made of six images with equal size arranged horizontally, each representing a different side of a cubemap in a following order: front, right, back, left, top and bottom. The game uses vertex normal vector to determine which side of a cubemap to use, and then projects vertex position onto the corresponding wall of an art object's bounding box (which is determined by `Size` property in JSON file) to calculate texture coordinates.
 
 To better illustrate this process, here's an example cubemap texture of a model (with alpha channel removed):
 
