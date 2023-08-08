@@ -4,6 +4,8 @@ XNB content files contained within FEZ's `.pak` archives contain only one resour
 
 Some assets are exported to/from multiple files. Files creating a single asset are called a file bundle. Each file in a bundle is has a following naming scheme: `[path].[bundle_extension].[file_extension]`. For instance, [ArtObject](#artobject) has a bundle extension `.fezao` and exports three file types: OBJ, PNG and JSON. Art object with a name `bellao` will be saved into three files named `bellao.fezao.obj`, `bellao.fezao.png` and `bellao.fezao.json`.
 
+This naming scheme is also used to identify a conversion format in cases when multiple formats have the same file extension. This way, `foo.fezlvl.json` will be exported to a level, and `foo.fezsong.json` will be exported to a tracked song, despite both of them ending up with the same asset name `foo`.
+
 ## File formats
 Here's a list of all content formats and paired file types.
 
@@ -19,45 +21,58 @@ Due to GIF's limitation, animated textures can have only 256 unique colors per f
 
 ### ArtObject
 
-XNB asset containing primary type of `ArtObject` stores data about in-game models and is converted into file bundle with `.fezao` bundle extension. The bundle contains three file types:
+XNB asset containing primary type of `ArtObject` stores data about in-game models and is converted into file bundle with `.fezao` bundle extension. The bundle can contain up to four file types:
 
 - `.obj` - Wavefront OBJ file containing geometry of the art object.
-- `.png` - PNG image containing cubemap of the art object.
+- `.png` - PNG image containing albedo texture for the cubemap of the art object.
+- `.apng` - PNG image containing emission texture for the cubemap of the art object.
 - `.json` - additional data of the art object stored in a JSON file.
 
-More information about how each of these files are processed can be found in [this wiki page](https://github.com/Krzyhau/FEZRepacker/wiki/FEZAO-file-format)
+More information about how each of these files are processed can be found in [this wiki page](https://github.com/FEZModding/FEZRepacker/wiki/FEZAO-file-format)
 
 ### TrileSet
 
-A way of converting `TrileSet` type is currently not defined.
+XNB asset containing primary type of `TrileSet` stores data about triles (Trixel Engine's tiles in 3D space) and is converted into file bundle with `.fezts` bundle extension. The bundle can contain up to four file types:
+
+- `.obj` - Wavefront OBJ file containing geometry of all triles, separated into groups.
+- `.png` - PNG image containing albedo texture for the cubemap atlas of the trile set.
+- `.apng` - PNG image containing emission texture for the cubemap atlas of the trile set.
+- `.json` - additional data of the trile set stored in a JSON file.
+
+More information about how each of these files are processed can be found in [this wiki page](https://github.com/FEZModding/FEZRepacker/wiki/FEZTS-file-format)
 
 ### Dictionary[String,Dictionary[String,String]]
 
-This type is primarily used by a language file, which defines dialogues for every language in the game. It's converted into a JSON file, with each key of dictionaries being a JSON property.
+This type is primarily used by a language file, which defines dialogues for every language in the game. It's converted into a JSON file with `.fezdata.json` extension, with each key of dictionaries being a JSON property.
 
 ### SpriteFont
 
-A way of converting `SpriteFont` type is currently not defined.
+XNB asset containing primary type of `SpriteFont` stores data about game's sprite fonts and is converted into a file bundle with `.fezfont` bundle extension. The bundle contains two file types:
+
+- `.png` - PNG image containing texture atlas of all characters.
+- `.json` - Data containing information about each character included in a texture atlas, stored in a JSON format.
+
+More information about how each of these files are processed can be found in [this wiki page](https://github.com/FEZModding/FEZRepacker/wiki/FEZFONT-file-format)
 
 ### Level
 
-XNB asset containing primary type of `Level` store all necessary level data and is converted into a JSON file with `.fezlvl` extension. The structure is slightly altered compared to how it's stored in the game. More on that can be read in [this wiki page](https://github.com/Krzyhau/FEZRepacker/wiki/FEZLVL-file-format).
+XNB asset containing primary type of `Level` store all necessary level data and is converted into a JSON file with `.fezlvl.json` extension. The structure is slightly altered compared to how it's stored in the game. More on that can be read in [this wiki page](https://github.com/FEZModding/FEZRepacker/wiki/FEZLVL-file-format).
 
 ### MapTree
 
-XNB asset containing primary type of `MapTree` stores tree of level nodes seen in the map menu, and is converted into a JSON file with `.fezmap` extension. The structure is slightly altered compared to how it's stored in the game. More on that can be read in [this wiki page](https://github.com/Krzyhau/FEZRepacker/wiki/FEZMAP-file-format).
+XNB asset containing primary type of `MapTree` stores tree of level nodes seen in the map menu, and is converted into a JSON file with `.fezmap.json` extension. The structure is slightly altered compared to how it's stored in the game. More on that can be read in [this wiki page](https://github.com/FEZModding/FEZRepacker/wiki/FEZMAP-file-format).
 
 ### NpcMetadata
 
-XNB asset containing primary type of `NpcMetadata` stores NPC metadata, and is converted into a JSON file with `.feznpc` extension. More on that can be read in [this wiki page](https://github.com/Krzyhau/FEZRepacker/wiki/FEZNPC-file-format).
+XNB asset containing primary type of `NpcMetadata` stores NPC metadata, and is converted into a JSON file with `.feznpc.json` extension. More on that can be read in [this wiki page](https://github.com/FEZModding/FEZRepacker/wiki/FEZNPC-file-format).
 
 ### Sky
 
-XNB asset containing primary type of `Sky` stores NPC metadata, and is converted into a JSON file with `.fezsky` extension. More on that can be read in [this wiki page](https://github.com/Krzyhau/FEZRepacker/wiki/FEZSKY-file-format).
+XNB asset containing primary type of `Sky` stores NPC metadata, and is converted into a JSON file with `.fezsky.json` extension. More on that can be read in [this wiki page](https://github.com/FEZModding/FEZRepacker/wiki/FEZSKY-file-format).
 
 ### TrackedSong
 
-A way of converting `TrackedSong` type is currently not defined.
+XNB asset containing primary type of `TrackedSong` stores information on how to play OGG tracks, and is converted into a JSON file with `.fezsong.json` extension. More on that can be read in [this wiki page](https://github.com/FEZModding/FEZRepacker/wiki/FEZSONG-file-format).
 
 ### Effect
 
