@@ -21,7 +21,7 @@ Top-level object stored in `.fezlvl` JSON file.
 |Name|String|Name of the level used internally by the game.|
 |NodeType|[LevelNodeType](#levelnodetype)|Type of node used to represent level on the map.|
 |Size|[Vector3](#vector3)|Size of the map.|
-|StartingPosition|[TrileFace](#trileface)|Default location and orientation where player should start the level.|
+|StartingPosition|[TrileFace](#trileface)|Default location and orientation where player should start the level. The location has to point to an existing trile instance.|
 |Flat|Boolean|If true, blocks player's ability to shift in this level.|
 |Quantum|Boolean|If true, blocks are visually randomized.|
 |Descending|Boolean|Behaviour currently unknown. Used only in ZU_CODE_LOOP.|
