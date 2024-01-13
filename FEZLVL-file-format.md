@@ -71,12 +71,12 @@ Geometry structure containing X, Y and Z coordinates. It's stored as an array of
 
 ### TrileFace
 
-Structure identifying location and orientation of a trile face in a level.
+Structure identifying location of a trile and facing direction. In FEZLVL data, it's used only to determine a default starting position.
 
 |Property name|Type|Description|
 |-|-|-|
-|Id|[TrileEmplacement](#trileemplacement)|Location of the starting position.|
-|Face|[FaceOrientation](#faceorientation)|Orientation of the starting position.|
+|Id|[TrileEmplacement](#trileemplacement)|Location of the trile. Has to point to an existing trile instance.|
+|Face|[FaceOrientation](#faceorientation)|Facing orientation. For starting position, it can be only **Left**, **Right**, **Back** or **Front**|
 
 ### TrileEmplacement
 
